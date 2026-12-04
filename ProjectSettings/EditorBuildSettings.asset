@@ -6,6 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/_Project/Scenes/Lab3_Spatial_UI.unity
+    guid: dc4f76aa6834eb5498abb4416fd5ebfc
+  - enabled: 1
     path: Assets/_Project/Scenes/Lab2_VR_Room.unity
     guid: 77204fb69506c904db02783a27fe5af7
   - enabled: 1
