@@ -97,6 +97,12 @@ namespace CPRTrainer
                 return;
             }
 
+            if (wizard == null)
+            {
+                SetStatus("Візард ще не підключено (поле Wizard у SettingsForm)");
+                return;
+            }
+
             SetStatus("");
             wizard.Begin(current);
         }
