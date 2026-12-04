@@ -279,7 +279,7 @@ namespace CPRTrainer
             {
                 traineeId = settings.traineeId,
                 startedAtUtc = startedAtUtc.ToString("o"),
-                durationSeconds = Mathf.Round((Time.time - startTime) * 10f) / 10f,
+                durationSeconds = Mathf.RoundToInt(Time.time - startTime),
                 questionsTotal = questions,
                 correctAnswers = correctAnswers,
                 errors = errors,

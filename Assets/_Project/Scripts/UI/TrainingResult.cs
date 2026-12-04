@@ -10,7 +10,7 @@ namespace CPRTrainer
     {
         public string traineeId;
         public string startedAtUtc;     // ISO 8601
-        public float durationSeconds;
+        public int durationSeconds;
         public int questionsTotal;
         public int correctAnswers;
         public int errors;
