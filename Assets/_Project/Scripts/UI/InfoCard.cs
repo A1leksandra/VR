@@ -15,7 +15,8 @@ namespace CPRTrainer
         [Tooltip("Об'єкт, над яким показується картка")]
         [SerializeField] private Transform target;
 
-        [Tooltip("Інтерактабли об'єкта: ISDK_DistanceHandGrabInteraction, ISDK_HandGrabInteraction або RayInteractable")]
+        [Tooltip("Об'єкти з інтерактаблами: ISDK_DistanceHandGrabInteraction, ISDK_HandGrabInteraction або RayInteractable. " +
+                 "Враховуються всі інтерактабли на кожному з цих об'єктів")]
         [SerializeField, Interface(typeof(IInteractableView))]
         private List<Object> interactables = new List<Object>();
 
@@ -34,11 +35,24 @@ namespace CPRTrainer
 
         private void Awake()
         {
+            // На одному об'єкті ISDK зазвичай кілька інтерактаблів: напр. DistanceHandGrabInteractable
+            // (для рук) і DistanceGrabInteractable (для контролерів). Беремо всі з цього GameObject,
+            // інакше картка реагувала б лише на один тип взаємодії.
             foreach (Object item in interactables)
             {
-                if (item is IInteractableView view)
+                if (item is Component component)
                 {
-                    views.Add(view);
+                    foreach (IInteractableView view in component.GetComponents<IInteractableView>())
+                    {
+                        if (!views.Contains(view))
+                        {
+                            views.Add(view);
+                        }
+                    }
+                }
+                else if (item is IInteractableView directView && !views.Contains(directView))
+                {
+                    views.Add(directView);
                 }
             }
 
